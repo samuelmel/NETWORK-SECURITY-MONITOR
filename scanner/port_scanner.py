@@ -51,16 +51,6 @@ def salvar_porta(host_id, porta, servico, status):
 
     conn.commit()
     conn.close()
-    conn = conectar()
-    cursor = conn.cursor()
-
-    cursor.execute("""
-        INSERT INTO portas (host_id, porta, protocolo, status, servico)
-        VALUES (?, ?, 'TCP', ?, ?)
-    """, (host_id, porta, status, servico))
-
-    conn.commit()
-    conn.close()
 
 def pegar_host_id(ip):
     conn = conectar()
